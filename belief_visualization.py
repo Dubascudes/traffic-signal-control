@@ -31,7 +31,6 @@ DOCUMENT = """<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Intersection queue beliefs</title>
   <style>
     :root {
       color-scheme: light;
@@ -100,7 +99,6 @@ DOCUMENT = """<!doctype html>
   <main>
     <header>
       <h1>Intersection queue beliefs</h1>
-      <p>Each step shows the signals applied to reach its queue beliefs.</p>
     </header>
     <div class="timeline">
       <div class="step-row">
@@ -114,7 +112,7 @@ DOCUMENT = """<!doctype html>
   <script id="belief-data" type="application/json">__BELIEF_DATA__</script>
   <script>
     const { history, signalHistory, arrivals } = JSON.parse(document.getElementById('belief-data').textContent);
-    const directions = ['North', 'South', 'East', 'West'];
+    const directions = ['Northbound', 'Southbound', 'Eastbound', 'Westbound'];
     const signalLabels = ['Red', 'Green'];
     const step = document.getElementById('step');
     const stepValue = document.getElementById('step-value');
@@ -131,12 +129,11 @@ DOCUMENT = """<!doctype html>
         <div class="panel-heading">
           <div>
             <h2>${direction}</h2>
-            <p class="detail">Arrival probability ${percent.format(arrivals[index])} per step</p>
           </div>
           <span class="signal"></span>
         </div>
         <figure>
-          <p class="axis-label">Belief probability</p>
+          <p class="axis-label">Belief</p>
           <div class="chart" role="img">
             <div class="y-ticks ticks" aria-hidden="true">
               <span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span>

@@ -60,7 +60,7 @@ if __name__ == "__main__":
     #     b = belief_update(b, y, policy[i], p)
     #     print(b)
 
-    probs = [0.5, 0.4, 0.2, 0.1]
+    probs = [0.5, 0.4, 0.6, 0.5]
 
     state = [0, 0, 0, 0] # N, S, E, W
     belief = [[1.0], [1.0], [1.0], [1.0]]
@@ -72,7 +72,7 @@ if __name__ == "__main__":
 
     for k in range(100):
 
-        u = policies[(k // 10) % 2]
+        u = policies[0] if k % (30) < 20 else policies[1]
         signal_history.append(tuple(u))
 
         for d in range(4):
