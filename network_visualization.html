@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Network queue beliefs</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      color: #192b3c;
+      background: #f0f4f6;
+      --muted: #4c6072;
+      --line: #d8e2ea;
+      --queue-low: #e3f2ff;
+      --queue-high: #123d87;
+      --green: #147c56;
+      --red: #ad3547;
+      --road: #394955;
+      --cell: 10.75rem;
+      --half-road: 1.75rem;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 85rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+    h1, h2, p, figure, dl, dd { margin: 0; }
+    h1 { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -0.055em; line-height: 1.05; }
+    h2 { font-size: 1.1rem; letter-spacing: -0.015em; }
+    button { font: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid #2370cb; outline-offset: 3px; }
+    .panel { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 1rem; }
+    .timeline { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0 1rem; padding: 0.8rem 1rem; }
+    #play {
+      min-width: 5rem; padding: 0.55rem 0.75rem; border: 0; border-radius: 0.5rem;
+      background: var(--queue-high); color: #fff; font-weight: 650;
+    }
+    #play:disabled { opacity: 0.5; cursor: default; }
+    .scrubber { flex: 1; min-width: 0; }
+    .step-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; }
+    .step-row label { font-size: 0.9rem; font-weight: 650; }
+    output { color: var(--muted); font-size: 0.85rem; }
+    #step { display: block; width: 100%; margin: 0; height: 1.55rem; accent-color: var(--queue-high); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem); gap: 1rem; align-items: start; }
+    .map-panel { padding: 0.85rem; }
+    .map-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.2rem 0.2rem 0.75rem; }
+    .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; color: var(--muted); font-size: 0.75rem; }
+    .queue-key { display: grid; grid-template-columns: auto minmax(4.5rem, 1fr) auto; align-items: center; gap: 0.3rem; }
+    .queue-key-label { grid-column: 1 / -1; }
+    .gradient { height: 0.5rem; border-radius: 1rem; background: linear-gradient(90deg, var(--queue-low), var(--queue-high)); }
+    .signal-key { display: flex; gap: 0.6rem; }
+    .signal-key span, .signal-label { display: inline-flex; align-items: center; gap: 0.3rem; }
+    .map-viewport {
+      max-height: min(39rem, 72vh); overflow: auto; border-radius: 0.65rem;
+      background: #dae3db; border: 1px solid #cbd7ce;
+    }
+    #network-map { display: grid; grid-template-columns: repeat(var(--columns), var(--cell)); width: max-content; margin-inline: auto; }
+    .intersection {
+      position: relative; width: var(--cell); height: var(--cell);
+      background:
+        linear-gradient(var(--road), var(--road)) center / calc(2 * var(--half-road)) 100% no-repeat,
+        linear-gradient(var(--road), var(--road)) center / 100% calc(2 * var(--half-road)) no-repeat;
+    }
+    .intersection::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        repeating-linear-gradient(#9aa9b3 0 5px, transparent 5px 12px) center / 1px 100% no-repeat,
+        repeating-linear-gradient(90deg, #9aa9b3 0 5px, transparent 5px 12px) center / 100% 1px no-repeat;
+    }
+    .junction {
+      position: absolute; inset: calc(50% - var(--half-road));
+      display: grid; place-items: center; border: 1px solid #627481; border-radius: 0.25rem;
+      background: var(--road); color: #f1f5f8; font-size: 0.76rem; font-weight: 650;
+    }
+    .lane {
+      position: absolute; width: 3rem; height: 1.5rem; padding: 0 0.25rem;
+      display: flex; align-items: center; justify-content: space-between;
+      border: 1px solid #192b3c36; border-radius: 0.3rem; color: #192b3c;
+      background: color-mix(in srgb, var(--queue-high) var(--intensity), var(--queue-low));
+    }
+    .lane[data-dark="true"] { color: #fff; }
+    .lane[aria-pressed="true"] { outline: 2px solid #fff; outline-offset: 1px; }
+    .lane:focus-visible { outline: 2px solid #ffcf70; outline-offset: 2px; }
+    .lane-N, .lane-S { width: 1.5rem; height: 3rem; padding: 0.25rem 0; }
+    .lane-N { top: calc(50% + var(--half-road) + 0.2rem); left: calc(50% + 0.13rem); flex-direction: column; }
+    .lane-S { bottom: calc(50% + var(--half-road) + 0.2rem); right: calc(50% + 0.13rem); flex-direction: column-reverse; }
+    .lane-E { right: calc(50% + var(--half-road) + 0.2rem); top: calc(50% + 0.13rem); flex-direction: row-reverse; }
+    .lane-W { left: calc(50% + var(--half-road) + 0.2rem); bottom: calc(50% + 0.13rem); }
+    .arrow { font-size: 1.05rem; line-height: 1; font-weight: 750; }
+    .lamp {
+      display: inline-grid; flex: none; place-items: center; width: 0.85rem; height: 0.85rem;
+      border: 1px solid #fff9; border-radius: 50%; background: #627584;
+    }
+    [data-signal="Green"] .lamp { background: var(--green); }
+    [data-signal="Red"] .lamp { background: var(--red); }
+    [data-signal="Green"] .lamp::after { content: ""; width: 0.28rem; height: 0.28rem; border-radius: 50%; background: #fff; }
+    [data-signal="Red"] .lamp::after { content: ""; width: 0.34rem; height: 2px; border-radius: 1px; background: #fff; }
+    .map-caption {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem;
+      margin: 0.55rem 0.2rem 0.05rem; color: var(--muted); font-size: 0.8rem;
+    }
+    .lane-panel { padding: 1rem; }
+    #lane-location { margin-top: 0.2rem; color: var(--muted); font-size: 0.85rem; }
+    .lane-metrics { display: flex; flex-wrap: wrap; gap: 0.9rem 1.8rem; padding: 1rem 0; }
+    dt, .chart-label, .probability-axis { color: var(--muted); font-size: 0.78rem; }
+    dd { margin-top: 0.2rem; font-size: 0.95rem; font-weight: 650; }
+    figure { border-top: 1px solid var(--line); padding-top: 0.8rem; }
+    figcaption { font-size: 0.9rem; font-weight: 650; margin-bottom: 0.6rem; }
+    .chart { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.45rem; }
+    .probability-axis { display: flex; flex-direction: column; justify-content: space-between; min-width: 2.2rem; height: 8rem; text-align: right; }
+    .bins-viewport { overflow-x: auto; }
+    .bins { position: relative; display: grid; grid-template-columns: repeat(var(--bins), minmax(0, 1fr)); min-width: max(100%, calc(var(--bins) * 0.25rem)); }
+    .bins::before {
+      content: ""; position: absolute; inset: 0 0 auto; height: 8rem; pointer-events: none;
+      border-block: 1px solid var(--line); background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+    }
+    .bin { position: relative; display: grid; grid-template-rows: 8rem 1.3rem; text-align: center; color: var(--muted); font-size: 0.74rem; }
+    .bar-area { display: flex; justify-content: center; align-items: end; }
+    .bar { width: 70%; max-width: 2.25rem; height: var(--probability); background: #2460ad; border-radius: 0.2rem 0.2rem 0 0; }
+    .bin-label { position: absolute; top: 8.2rem; left: 50%; transform: translateX(-50%); }
+    .bins[data-dense="true"] .bin:first-child .bin-label { left: 0; transform: none; }
+    .bins[data-dense="true"] .bin:last-child .bin-label { left: auto; right: 0; transform: none; }
+    .chart-label { margin-top: 0.4rem; text-align: center; }
+    @media (max-width: 54rem) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Network queue beliefs</h1>
+    <div class="timeline panel">
+      <button id="play" type="button">Play</button>
+      <div class="scrubber">
+        <div class="step-row">
+          <label for="step">Simulation step</label>
+          <output id="step-value" for="step"></output>
+        </div>
+        <input id="step" type="range" min="0" step="1">
+      </div>
+    </div>
+    <div class="layout">
+      <section class="panel map-panel" aria-labelledby="map-heading">
+        <div class="map-header">
+          <h2 id="map-heading">Intersection map</h2>
+          <div class="legend">
+            <div class="queue-key">
+              <span class="queue-key-label">Expected queue (vehicles)</span>
+              <span>0</span><span class="gradient" aria-hidden="true"></span><span id="scale-max"></span>
+            </div>
+            <div class="signal-key">
+              <span data-signal="Red"><i class="lamp" aria-hidden="true"></i>Red</span>
+              <span data-signal="Green"><i class="lamp" aria-hidden="true"></i>Green</span>
+            </div>
+          </div>
+        </div>
+        <div class="map-viewport" tabindex="0" role="region" aria-label="Scrollable map. Select a lane to inspect its belief.">
+          <div id="network-map"></div>
+        </div>
+        <div class="map-caption">
+          <p id="signal-timing"></p>
+          <p>Select a lane to inspect its belief.</p>
+        </div>
+      </section>
+      <section class="panel lane-panel" aria-labelledby="lane-heading">
+        <h2 id="lane-heading"></h2>
+        <p id="lane-location"></p>
+        <dl class="lane-metrics">
+          <div><dt>Expected queue (vehicles)</dt><dd id="lane-mean"></dd></div>
+          <div><dt>Signal</dt><dd id="lane-signal" class="signal-label"><i class="lamp" aria-hidden="true"></i><span></span></dd></div>
+        </dl>
+        <figure>
+          <figcaption>Queue-length belief</figcaption>
+          <div class="chart">
+            <div class="probability-axis" aria-hidden="true"><span id="probability-max"></span><span id="probability-mid"></span><span>0%</span></div>
+            <div class="bins-viewport" tabindex="0" role="region" aria-label="Queue-length probability chart">
+              <div id="pmf" class="bins" role="img"></div>
+            </div>
+          </div>
+          <p class="chart-label">Queue length (vehicles)</p>
+        </figure>
+      </section>
+    </div>
+  </main>
+  <script id="network-data" type="application/json">__NETWORK_DATA__</script>
+  <script>
+    const { rows, columns, frames, scaleMax } = JSON.parse(document.getElementById('network-data').textContent);
+    const directions = [
+      { code: 'N', name: 'Northbound', arrow: '↑' },
+      { code: 'S', name: 'Southbound', arrow: '↓' },
+      { code: 'E', name: 'Eastbound', arrow: '→' },
+      { code: 'W', name: 'Westbound', arrow: '←' },
+    ];
+    const signals = ['Red', 'Green'];
+    const map = document.getElementById('network-map');
+    const step = document.getElementById('step');
+    const stepValue = document.getElementById('step-value');
+    const play = document.getElementById('play');
+    const timing = document.getElementById('signal-timing');
+    const laneHeading = document.getElementById('lane-heading');
+    const laneLocation = document.getElementById('lane-location');
+    const laneMean = document.getElementById('lane-mean');
+    const laneSignal = document.getElementById('lane-signal');
+    const laneSignalText = laneSignal.querySelector('span');
+    const pmfChart = document.getElementById('pmf');
+    const probabilityMax = document.getElementById('probability-max');
+    const probabilityMid = document.getElementById('probability-mid');
+    const decimal = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
+    const percent = new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 2 });
+    const lastStep = frames.length - 1;
+    const lanes = [];
+    const finalMeans = frames[lastStep].means;
+    let selected = finalMeans.reduce((largest, mean, index) => mean > finalMeans[largest] ? index : largest, 0);
+    let timer = null;
+
+    map.style.setProperty('--columns', columns);
+    document.getElementById('scale-max').textContent = scaleMax;
+
+    for (let i = 0; i < rows; i++) {
+      for (let j = 0; j < columns; j++) {
+        const intersection = document.createElement('div');
+        intersection.className = 'intersection';
+        const location = `(${i}, ${j})`;
+        const junction = document.createElement('span');
+        junction.className = 'junction';
+        junction.textContent = location;
+        intersection.append(junction);
+
+        for (const { code, name, arrow } of directions) {
+          const index = lanes.length;
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = `lane lane-${code}`;
+          button.innerHTML = `<span class="lamp" aria-hidden="true"></span><span class="arrow" aria-hidden="true">${arrow}</span>`;
+          button.setAttribute('aria-pressed', String(index === selected));
+          button.addEventListener('click', () => {
+            lanes[selected].button.setAttribute('aria-pressed', 'false');
+            selected = index;
+            button.setAttribute('aria-pressed', 'true');
+            pmfChart.parentElement.scrollLeft = 0;
+            renderLane(frames[step.valueAsNumber]);
+          });
+          lanes.push({ button, name, location });
+          intersection.append(button);
+        }
+        map.append(intersection);
+      }
+    }
+
+    function renderLane(frame) {
+      const { name, location } = lanes[selected];
+      const signal = signals[frame.signals?.[selected]] ?? 'None applied';
+      const pmf = frame.pmfs[selected];
+      const peak = pmf.reduce((max, p) => Math.max(max, p), 0);
+      const ceiling = Math.max(0.1, Math.ceil(10 * peak) / 10);
+      laneHeading.textContent = `${name} lane`;
+      laneLocation.textContent = `Intersection ${location}`;
+      laneMean.textContent = decimal.format(frame.means[selected]);
+      laneSignal.dataset.signal = signal;
+      laneSignalText.textContent = signal;
+      probabilityMax.textContent = percent.format(ceiling);
+      probabilityMid.textContent = percent.format(ceiling / 2);
+
+      const summary = [];
+      const bins = document.createDocumentFragment();
+      const tickCount = Math.min(pmf.length, 6);
+      const ticks = new Set(Array.from({ length: tickCount }, (_, i) =>
+        Math.round(i * (pmf.length - 1) / Math.max(1, tickCount - 1))
+      ));
+      pmfChart.style.setProperty('--bins', pmf.length);
+      pmfChart.dataset.dense = pmf.length > 12;
+      pmf.forEach((probability, length) => {
+        const bin = document.createElement('div');
+        bin.className = 'bin';
+        bin.setAttribute('aria-hidden', 'true');
+        const label = probability > 0 && probability < 0.0001 ? '<0.01%' : percent.format(probability);
+        bin.title = `${length} ${length === 1 ? 'vehicle' : 'vehicles'} · ${label}`;
+        if (probability > 0) summary.push(bin.title);
+        bin.innerHTML = '<div class="bar-area"><span class="bar"></span></div>';
+        bin.querySelector('.bar').style.setProperty('--probability', `${100 * probability / ceiling}%`);
+        if (ticks.has(length)) {
+          const tick = document.createElement('span');
+          tick.className = 'bin-label';
+          tick.textContent = length;
+          bin.append(tick);
+        }
+        bins.append(bin);
+      });
+      pmfChart.replaceChildren(bins);
+      pmfChart.setAttribute('aria-label', `${name} queue-length belief at ${location}. ${summary.join(', ')}.`);
+    }
+
+    function renderStep() {
+      const time = step.valueAsNumber;
+      const frame = frames[time];
+      stepValue.value = `${time} of ${lastStep}`;
+      step.setAttribute('aria-valuetext', stepValue.value);
+      timing.textContent = time === 0 ? 'Initial belief · No signals applied' : `Signals applied from step ${time - 1} to ${time}`;
+
+      lanes.forEach(({ button, name, location }, index) => {
+        const mean = frame.means[index];
+        const intensity = 100 * mean / scaleMax;
+        const signal = signals[frame.signals?.[index]] ?? 'None applied';
+        button.style.setProperty('--intensity', `${intensity}%`);
+        button.dataset.dark = intensity >= 60;
+        button.dataset.signal = signal;
+        const description = `${name} at ${location} · Expected queue ${decimal.format(mean)} · Signal ${signal}`;
+        button.title = description;
+        button.setAttribute('aria-label', description);
+      });
+      renderLane(frame);
+    }
+
+    function stopPlayback() {
+      window.clearInterval(timer);
+      timer = null;
+      play.textContent = 'Play';
+    }
+
+    step.max = lastStep;
+    step.value = lastStep;
+    step.disabled = play.disabled = lastStep === 0;
+    step.addEventListener('input', () => {
+      stopPlayback();
+      renderStep();
+    });
+    play.addEventListener('click', () => {
+      if (timer !== null) {
+        stopPlayback();
+        return;
+      }
+      if (step.valueAsNumber === lastStep) {
+        step.value = 0;
+        renderStep();
+      }
+      play.textContent = 'Pause';
+      timer = window.setInterval(() => {
+        step.valueAsNumber += 1;
+        renderStep();
+        if (step.valueAsNumber === lastStep) stopPlayback();
+      }, 450);
+    });
+    renderStep();
+
+    const viewport = map.parentElement;
+    const viewportBounds = viewport.getBoundingClientRect();
+    const selectedBounds = lanes[selected].button.getBoundingClientRect();
+    viewport.scrollBy({
+      left: Math.max(0, selectedBounds.right - viewportBounds.right + 5),
+      top: Math.max(0, selectedBounds.bottom - viewportBounds.bottom + 5),
+    });
+  </script>
+</body>
+</html>
