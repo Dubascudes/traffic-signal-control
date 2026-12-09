@@ -1,7 +1,10 @@
 # ======================================================================
 # Libraries
 # ======================================================================
+from pathlib import Path
+
 import numpy as np
+import matplotlib.pyplot as plt
 
 N, S, E, W = 0, 1, 2, 3
 DIRECTIONS = ("N", "S", "E", "W")
@@ -134,14 +137,34 @@ class TrafficNetwork:
         return b_next
 
 
-if __name__ == "__main__":
-    from network_visualization import write_network_visualization
+def total_expected_cars(beliefs: np.ndarray) -> float:
+    """
+    Sum the expected car counts across all lanes in the belief array.
+    """
+    total = 0.0
+    for lane_belief in beliefs.flat:
+        total += sum(cars * probability for cars, probability in enumerate(lane_belief))
+    return float(total)
 
+
+if __name__ == "__main__":
     # Simulation parameters
+    # The parameters roughly model the following behaviors
+    # - Within the network, traffic tends to stay on course,
+    #   with a small portion pulling off, and an even smaller
+    #   portion of new traffic entering the roadway.
+    # - The outskirts of the network have higher chance of new
+    # - Lane (:, 1) is a busy highway with lots of incoming 
+    #   traffic
     n, m = 2, 2
-    residual_probs = np.full((n, m, 4, 2), (0.3, 0.45))
-    residual_probs[0, :, E] = (0.15, 0.4)
-    residual_probs[:, 1, S] = (0.15, 0.45)
+    residual_probs = np.full((n, m, 4, 2), (0.2, 0.7)) # general traffic behavior
+    residual_probs[0, :, S] = (0.0, 0.7) # southbound traffic entering the network
+    residual_probs[n-1, :, N] = (0.0, 0.7) # northbound traffic entering the network
+    residual_probs[:, 0, E] = (0.0, 0.7) # eastbound traffic entering the network
+    residual_probs[:, m-1, W] = (0.0, 0.7) # westbound traffic entering the network
+    # residual_probs[0, 1, S] = (0.0, 0.3) # busy highway
+    # residual_probs[n-1, 1, N] = (0.0, 0.3)
+
     X0 = np.zeros((n, m, 4), dtype=int)
 
     net = TrafficNetwork(n, m, X0, residual_probs, seed=42)
@@ -149,12 +172,29 @@ if __name__ == "__main__":
     for lane in np.ndindex(b.shape):
         b[lane] = [1.0]
 
-    # Alternate phases every four steps and stagger neighboring intersections.
+    # Alternate phases every five steps and stagger neighboring intersections.
     phase_offset = np.indices((n, m)).sum(axis=0)
 
     def staggered_policy(t, belief, observation):
-        east_west = (t // 4 + phase_offset) % 2
+        east_west = (t // 10 + phase_offset) % 2
         return np.stack((1 - east_west, 1 - east_west, east_west, east_west), axis=-1)
 
-    replay = write_network_visualization(net, b, staggered_policy, steps=60)
-    print(f"Network belief replay saved to {replay}")
+    # from network_visualization import write_network_visualization
+    # replay = write_network_visualization(net, b, staggered_policy, steps=200)
+    # print(f"Network belief replay saved to {replay}")
+
+    steps = 500
+    observation = net.sense()
+    expected_cars = [total_expected_cars(b)]
+    for t in range(steps):
+        signals = staggered_policy(t, b, observation)
+        net.forward(signals)
+        next_observation = net.sense()
+        b = net.belief_update(b, observation, signals, next_observation)
+        observation = next_observation
+        expected_cars.append(total_expected_cars(b))
+
+    fig, ax = plt.subplots(figsize=(6, 3), layout="constrained")
+    ax.plot(range(steps + 1), expected_cars)
+    ax.set(xlabel="Simulation step", ylabel="Expected cars in network")
+    plt.show()
