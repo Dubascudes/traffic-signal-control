@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-09T14:04:13.772147-05:00 by Eclipse SUMO sumo 1.28.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="/home/will.english/Desktop/FMAI/FMAI_Traffic/build/plant/plant.net.xml"/>
+        <route-files value="/home/will.english/Desktop/FMAI/FMAI_Traffic/build/plant/plant.rou.xml"/>
+        <additional-files value="/home/will.english/Desktop/FMAI/FMAI_Traffic/build/plant/webster.add.xml"/>
+    </input>
+
+    <output>
+        <summary-output value="build/plant/check/s0.6_2.sum.xml"/>
+        <summary-output.period value="900"/>
+        <tripinfo-output value="build/plant/check/s0.6_2.trip.xml"/>
+        <statistic-output value="build/plant/check/s0.6_2.stats.xml"/>
+    </output>
+
+    <time>
+        <end value="4500"/>
+        <step-length value="1"/>
+    </time>
+
+    <processing>
+        <ignore-route-errors value="true"/>
+        <scale value="0.6"/>
+        <time-to-teleport value="300"/>
+    </processing>
+
+    <report>
+        <xml-validation value="never"/>
+        <no-warnings value="true"/>
+        <duration-log.disable value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+    <random_number>
+        <seed value="2"/>
+    </random_number>
+
+</sumoConfiguration>
+-->
+
+<statistics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/statistic_file.xsd">
+    <performance clockBegin="1796843053.78" clockEnd="1796843060.02" clockDuration="6.24" traciDuration="0.00" realTimeFactor="721.04" vehicleUpdatesPerSecond="0.00" personUpdatesPerSecond="0.00" begin="0.00" end="4500.00" duration="4500.00"/>
+    <vehicles loaded="13765" inserted="8056" running="427" waiting="84"/>
+    <teleports total="3" jam="0" yield="3" wrongLane="0"/>
+    <safety collisions="0" emergencyStops="0" emergencyBraking="0"/>
+    <persons loaded="0" running="0" jammed="0"/>
+    <personTeleports total="0" abortWait="0" wrongDest="0"/>
+    <vehicleTripStatistics count="7629" routeLength="1159.04" speed="7.22" duration="201.87" waitingTime="71.89" timeLoss="109.53" departDelay="7.90" departDelayWaiting="-1.00" totalTravelTime="1540047.00" totalDepartDelay="60258.94"/>
+    <pedestrianStatistics number="0" routeLength="0.00" duration="0.00" timeLoss="0.00"/>
+    <rideStatistics number="0"/>
+    <transportStatistics number="0"/>
+</statistics>

@@ -1,0 +1,122 @@
+# Study area: central Gainesville, FL, enclosed by
+#   SE  Williston Rd / SE 11th St (SR 331)
+#   NE  NE Waldo Rd (SR 24)
+#   N   NE/NW 16th Ave -> NW 16th Blvd -> NW 23rd Ave
+#   W   I-75
+# Inside it, the control corridor is W University Ave from NW/SW 34th St to NW/SW 13th St.
+# Everything under data/ and build/ is regenerated from this file. Do not hand-edit
+# generated files; change this config instead.
+
+name: gnv_central
+
+boundary:
+  # Point that must lie inside the region (UF campus, Museum Rd @ Newell Dr).
+  seed: {lat: 29.6436, lon: -82.3470}
+  # Area searched for the boundary roads (not the model extent).
+  search_bbox: {south: 29.58, west: -82.46, north: 29.71, east: -82.27}
+  road_classes: [motorway, trunk, primary, secondary, tertiary]
+  # Each road: OSM tag regexes (re.search) on name / ref / highway.
+  roads:
+    - label: "Williston Rd / SE 11th St (SR 331)"
+      match: {ref: '(^|;)SR 331(;|$)'}
+    # SR 331 starts ~240 m east of the I-75 ramps; that piece of Williston Rd is SR 121.
+    - label: "SW Williston Rd (SR 121, to I-75)"
+      match: {name: 'Williston Road$', ref: '(^|;)SR 121(;|$)'}
+    - label: "NE Waldo Rd (SR 24)"
+      match: {name: '^(Northeast )?Waldo Road$'}
+    - label: "NE/NW 16th Ave"
+      match: {name: '^North(east|west) 16th Avenue$'}
+    - label: "NW 16th Blvd"
+      match: {name: '^Northwest 16th Boulevard$'}
+    - label: "NW 23rd Ave"
+      match: {name: '^Northwest 23rd Avenue$'}
+    - label: "I-75"
+      match: {ref: '^I 75$', highway: '^motorway$'}
+  # Grow the enclosed face outward so the boundary roads and their intersections are
+  # part of the model (half a typical arterial cross-section plus margin).
+  buffer_m: 60
+  simplify_m: 10
+
+corridor:
+  # Signals flagged on_corridor=True in tls.csv: on this road, between these longitudes.
+  road_name: West University Avenue
+  fdot_roadway: "26070000"   # SR 26 in FDOT RCI (AADT, signal inventory)
+  west_lon: -82.3740
+  east_lon: -82.3385
+
+osm:
+  # Overpass "attic" query pinned to this timestamp so the download is reproducible
+  # even after OSM edits. Change deliberately, then `make clean-raw network`.
+  snapshot_date: "2026-11-01T00:00:00Z"
+  overpass_urls:
+    - https://overpass-api.de/api/interpreter
+    - https://overpass.kumi.systems/api/interpreter
+    - https://maps.mail.ru/osm/tools/overpass/api/interpreter
+  # The study area is downloaded as ~tile_km tiles (cached individually) because one
+  # big date-pinned query times out on the public servers.
+  tile_km: 2.0
+  max_rounds: 6
+  # OSM highway=* classes kept for driving. The I-75 mainline (motorway) is excluded on
+  # purpose: its ramps (motorway_link) stay and act as entry/exit points to the region.
+  highway_types: [motorway_link, trunk, trunk_link, primary, primary_link, secondary,
+                  secondary_link, tertiary, tertiary_link, unclassified, residential]
+
+fdot:
+  page: https://www.fdot.gov/statistics/gis/default.shtm
+  # Links taken from the page above (verified 2026-11-16). fetch_fdot.py re-scrapes the
+  # page and falls back to these if the page layout changes.
+  signals_url: https://ftp.fdot.gov/public/file/4mstymd8r0a0ibtp67w9lq/traffic_signal_locations.zip
+  aadt_url: https://ftp.fdot.gov/public/file/83nno5eage6zae57e4utrw/aadt.zip
+  on_system_url: https://ftp.fdot.gov/public/file/pghter1t-kot0edpdn8fdg/on_system.zip
+  # Match radius between an FDOT signal point and a SUMO TLS junction centroid.
+  # FDOT points are placed by milepost and sit 5-40 m from the SUMO junction centre.
+  match_radius_m: 50
+  # AADT roadways not used (not modelled): I-75 mainline.
+  aadt_exclude_roadways: ["26260000"]
+
+network:
+  junction_join_dist_m: 25     # divided roads: merge carriageway nodes
+  tls_join_dist_m: 30          # one controller per physical intersection
+  tls_guess_signals_dist_m: 30 # OSM signal nodes placed upstream of the junction
+  default_tls_type: static     # baseline program; env replaces it at runtime
+  tls_yellow_s: 4
+  tls_min_green_s: 7
+
+demand:
+  seed: 42                 # randomTrips + routeSampler seed (demand is fixed across sim seeds)
+  warmup_s: 900            # network fills before the measured hour
+  duration_s: 3600         # measured period after warm-up
+  scale: 1.0               # multiplies every count (1.0 = FDOT peak hour)
+  # Peak direction of a two-way count: "inbound" = the direction that gets closer to
+  # boundary.seed (UF campus) carries AADT*K*D, the other AADT*K*(1-D). AM-peak
+  # assumption; FDOT does not publish which direction is the peak one.
+  peak_direction: inbound
+  oneway_d_pct: 99.0       # D factor at or above this = one-way count (ramps)
+  edge_search_radius_m: 30 # count segment -> SUMO edge matching
+  edge_max_angle_deg: 25
+  candidate_trips: 250000  # random candidate routes offered to routeSampler
+  fringe_factor: 20        # candidate trips start/end at the region edge this much more often
+  min_trip_distance_m: 600
+
+webster:
+  yellow_s: 4
+  min_green_s: 7
+  min_cycle_s: 40
+  max_cycle_s: 120
+
+plant:
+  # The controlled testbed: the corridor cut out of the city network, with the city's
+  # calibrated routes clipped to it. The full city jams under the Webster baseline even
+  # at 20 % demand (scripts/sweep_scale.py), so controllers are developed on this cut.
+  signals: [U2, U3, U4, U5, U6, U7, U8]   # U1 is 1.8 km west of U2
+  margin_m: 450            # box around those signals (covers the side-street approaches)
+  min_route_edges: 2       # drop clipped routes shorter than this
+  # Demand multiplier for plant runs. Under Webster the cut is stationary with no
+  # teleports at 0.5; from 0.7 up the entry backlog grows through the hour.
+  scale: 0.5
+  # Control environment (gnvsim.env). U7 is left on its Webster plan: it has no
+  # side-street approach, so there is nothing to decide there.
+  controlled: [U2, U3, U4, U5, U6, U8]
+  step_s: 5                # one control step
+  yellow_s: 4              # yellow at a phase change; the rest of that step is all red
+  approach_reach_m: 200    # queue is counted this far upstream of the stop line
