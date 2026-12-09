@@ -1,0 +1,132 @@
+alias,name,on_corridor,tls_id,x,y,lon,lat,streets,n_links,n_phases,cycle_s,type
+U1,University Ave @ 34th St,True,GS_cluster_3808314095_3879140009_3879140010_84845404,6112.3,5673.1,-82.372399,29.652109,Northwest 34th Street; Southwest 34th Street; West University Avenue,16,8,90,static
+U2,University Ave @ NW 22nd St,True,cluster_4072033557_7046867569_84832024_8880591647,7911.1,5648.6,-82.353815,29.652079,Northwest 22nd Street; West University Avenue,7,5,90,static
+U3,University Ave @ NW 21st Ter / SW 2nd Ave,True,cluster_3812881643_3812937875_4072033548_7046867564_#5more,8068.7,5639.6,-82.352186,29.652014,Northwest 21st Terrace; Southwest 2nd Avenue; West University Avenue,12,6,90,static
+U4,University Ave @ Gale Lemerand Dr / NW 20th Ter,True,cluster_3812937896_7984678163_84823029_84845352,8297.2,5646.3,-82.349826,29.652099,Gale Lemerand Drive; Northwest 20th Terrace; West University Avenue,14,7,90,static
+U5,University Ave @ Fletcher Dr / NW 18th St,True,GS_cluster_7038320554_84845349,8639.7,5640.2,-82.346288,29.65208,Fletcher Drive; Northwest 18th Street; West University Avenue,8,6,90,static
+U6,University Ave @ Buckman Dr / NW 17th St,True,GS_cluster_7038320550_84845347,8788.1,5637.7,-82.344755,29.652073,Buckman Drive; Northwest 17th Street; West University Avenue,9,6,90,static
+U7,University Ave @ NW 15th St,True,cluster_7038320538_84845341,9074.3,5634.5,-82.341798,29.652074,Northwest 15th Street; West University Avenue,6,4,90,static
+U8,University Ave @ 13th St,True,cluster_1392855493_7038320539_84845337,9311.9,5630.4,-82.339343,29.652061,Northwest 13th Street; Southwest 13th Street; West University Avenue,16,8,90,static
+G001,NW 23rd Ave & NW 83rd St,False,84871193,562.3,8199.6,-82.430049,29.674298,Northwest 23rd Avenue; Northwest 83rd Street,6,6,90,static
+G002,West Newberry Rd,False,cluster_3205671870_3797071525,1548.0,6554.8,-82.419657,29.659568,West Newberry Road,1,3,90,static
+G003,West Newberry Rd,False,joinedS_84796653_cluster_2755163195_2755163197_3205671862_3205671864_#4more,1697.8,6557.2,-82.418109,29.659606,West Newberry Road,19,11,90,static
+G004,NW 69th Ter & West Newberry Rd,False,cluster_3797071523_3797071530,1862.8,6558.2,-82.416405,29.659633,Northwest 69th Terrace; West Newberry Road,11,6,90,static
+G005,Oaks Mall & West Newberry Rd,False,cluster_3797071527_3797071531_7055139559,2122.5,6554.1,-82.413722,29.659625,Oaks Mall; West Newberry Road,11,6,90,static
+G006,NW 66th St & West Newberry Rd,False,cluster_3797071524_3797071529,2262.5,6553.4,-82.412276,29.659634,Northwest 66th Street; West Newberry Road,11,6,90,static
+G007,NW 62nd St & West Newberry Rd,False,cluster_3801402429_3801402435,2589.0,6547.3,-82.408902,29.659615,Northwest 62nd Street; West Newberry Road,11,6,90,static
+G008,NW 1st Pl & 62nd St,False,84841667,2583.8,5849.6,-82.408869,29.653319,Northwest 1st Place; Northwest 62nd Street; Southwest 62nd Street,6,6,90,static
+G009,NW 60th St & West Newberry Rd,False,cluster_3801402428_3801402434,2819.1,6543.3,-82.406525,29.659604,Northwest 60th Street; West Newberry Road,16,6,90,static
+G010,NW 57th St & West Newberry Rd,False,cluster_3801402427_3801402432_6054933922,3100.8,6540.5,-82.403615,29.659609,Northwest 57th Street; West Newberry Road,16,6,90,static
+G011,NW 55th St & West Newberry Rd,False,cluster_3801402425_3801402426,3302.1,6516.4,-82.401532,29.659414,Northwest 55th Street; West Newberry Road,9,6,90,static
+G012,NW 23rd Ave & NW 55th St,False,84871136,3325.1,8145.4,-82.401498,29.674114,Northwest 23rd Avenue; Northwest 55th Street,12,8,90,static
+G013,Newberry Rd & NW 53rd Ter & NW 8th Ave & West Newberry Rd,False,cluster_3801402422_3801402423_84821444,3475.8,6491.2,-82.399734,29.659206,Newberry Road; Northwest 53rd Terrace; Northwest 8th Avenue; West Newberry Road,25,11,90,static
+G014,SW 20th Ave & SW 52nd St & SW 62nd Blvd,False,84904328,3592.1,4349.4,-82.398266,29.639894,Southwest 20th Avenue; Southwest 52nd Street; Southwest 62nd Boulevard,15,8,90,static
+G015,NW 23rd Ave & NW 51st St,False,84871127,3727.8,8140.7,-82.397337,29.674115,Northwest 23rd Avenue; Northwest 51st Street,8,6,90,static
+G016,Newberry Rd & NW 48th Blvd,False,cluster_3708406532_3801402418_3801402419_6062730827,3987.9,6274.4,-82.394417,29.657305,Newberry Road; Northwest 48th Boulevard,8,6,90,static
+G017,Newberry Rd & NW 43rd St & NW 44th St,False,cluster_3801402414_3801402415,4382.1,6103.6,-82.390325,29.655807,Newberry Road; Northwest 43rd Street; Northwest 44th Street,14,8,90,static
+G018,SW 20th Ave & SW 43rd St,False,84887632,4461.0,3934.9,-82.389241,29.636249,Southwest 20th Avenue; Southwest 43rd Street,8,6,90,static
+G019,NW 43rd St & NW 8th Ave,False,84821601,4500.2,6520.1,-82.389156,29.659578,Northwest 43rd Street; Northwest 8th Avenue,17,8,90,static
+G020,NW 16th Blvd & NW 23rd Ave & NW 43rd St,False,cluster_384029367_6054774704_6054774710,4536.8,8128.0,-82.388977,29.674088,Northwest 16th Boulevard; Northwest 23rd Avenue; Northwest 43rd Street,17,8,90,static
+G021,SW 24th Ave & SW 43rd St,False,cluster_3809390392_7043384519_7043384520_7043384524_#1more,4478.7,3272.7,-82.388975,29.630276,Southwest 24th Avenue; Southwest 43rd Street,7,4,90,static
+G022,SW 40th Blvd & SW 42nd St,False,84864029,4681.8,2333.3,-82.386762,29.621822,Southwest 40th Boulevard; Southwest 42nd Street,12,4,90,static
+G023,NW 16th Blvd & NW 41st St,False,cluster_2369909925_3603875332_84882822,4783.2,7997.5,-82.386415,29.672938,Northwest 16th Boulevard; Northwest 41st Street,9,6,90,static
+G024,SW Archer Rd,False,cluster_10297537566_9312882403_9312882407_9312882411_#1more,4817.6,1876.3,-82.385303,29.617714,Southwest Archer Road,14,6,90,static
+G025,Clark Butler Blvd & Plaza Blvd,False,cluster_5161843637_5191632369_7043457409_7043457410,4885.8,2892.2,-82.384725,29.626887,Clark Butler Boulevard; Plaza Boulevard,15,6,90,static
+G026,SW 40th Blvd & SW Archer Rd,False,cluster_2168047988_84714155,4996.1,1979.8,-82.383473,29.618667,Southwest 40th Boulevard; Southwest Archer Road,16,6,90,static
+G027,Newberry Rd & NW 39th Rd,False,cluster_3205671677_3801402412,5046.0,5815.7,-82.383431,29.653281,Newberry Road; Northwest 39th Road,8,6,90,static
+G028,Clark Butler Blvd & SW 33rd Pl & SW 37th Blvd & Windmeadows Blvd,False,cluster_3817102102_7064477722,5124.9,2484.9,-82.382205,29.623238,Clark Butler Boulevard; Southwest 33rd Place; Southwest 37th Boulevard; Windmeadows Boulevard,14,6,90,static
+G029,Newberry Rd & NW 38th St & West University Ave,False,joinedS_3801402411_cluster_3205671669_3801402410_4072033578_84845445,5282.5,5708.8,-82.380975,29.652342,Newberry Road; Northwest 38th Street; West University Avenue,20,9,90,static
+G030,SW 20th Ave & SW 38th Ter,False,84904245,5266.7,3676.0,-82.380887,29.633999,Southwest 20th Avenue; Southwest 38th Terrace,10,6,90,static
+G031,SW 37th Blvd & SW 39th Blvd & SW Archer Rd,False,cluster_2168048070_84714151,5323.2,2178.3,-82.380119,29.620493,Southwest 37th Boulevard; Southwest 39th Boulevard; Southwest Archer Road,18,8,90,static
+G032,SW 2nd Ave & West University Ave,False,3205665647,5464.5,5648.4,-82.379087,29.651817,Southwest 2nd Avenue; West University Avenue,5,4,90,static
+G033,36th St & West University Ave,False,cluster_3808314094_7043960468_7043960469_84845419,5710.9,5652.1,-82.376542,29.651877,Northwest 36th Street; Southwest 36th Street; West University Avenue,9,6,90,static
+G034,SW 35 Blvd & SW Archer Rd,False,cluster_2168048182_6062671620_84714135,5710.2,2507.4,-82.376164,29.623504,Southwest 35 Boulevard; Southwest Archer Road,13,6,90,static
+G035,SW 34th St & SW 35th Pl,False,cluster_3548321951_84834837,6031.4,2308.3,-82.372822,29.621741,Southwest 34th Street; Southwest 35th Place,10,6,90,static
+G036,SW 34th St & Windmeadows Blvd,False,cluster_3884809787_3884809788_3919850944,6061.4,3043.9,-82.372603,29.628382,Southwest 34th Street; Windmeadows Boulevard,11,6,90,static
+G037,SW 20th Ave & SW 34th St,False,cluster_3879139921_84895704,6076.4,3693.5,-82.372527,29.634245,Southwest 20th Avenue; Southwest 34th Street,11,6,90,static
+G038,SW 34th St & SW Archer Rd,False,cluster_2168048253_2168048271_2168048276_2168048279_#8more,6067.6,2881.0,-82.372518,29.626912,Southwest 34th Street; Southwest Archer Road,23,10,90,static
+G039,Hull Rd & SW 34th St,False,cluster_2654220651_3879139930_3879139931_84837899,6082.2,4071.4,-82.372513,29.637654,Hull Road; Southwest 34th Street,15,8,90,static
+G040,Radio Rd & SW 34th St,False,cluster_3879139933_84895702,6091.1,4577.9,-82.372483,29.642225,Radio Road; Southwest 34th Street,10,6,90,static
+G041,SW 34th St & SW 39th Blvd,False,cluster_3548321943_84895772,6060.4,1891.0,-82.372472,29.617979,Southwest 34th Street; Southwest 39th Boulevard,10,4,90,static
+G042,NW 34th St & NW 8th Ave,False,84821578,6121.3,6492.9,-82.372406,29.659507,Northwest 34th Street; Northwest 8th Avenue,12,8,90,static
+G043,SW 2nd Ave & SW 34th St,False,cluster_3879140007_7043914165_7043914166_84895692,6112.5,5482.4,-82.372373,29.650389,Southwest 2nd Avenue; Southwest 34th Street,15,8,90,static
+G044,NW 16th Ave & NW 16th Blvd & NW 34th St,False,cluster_6009495503_84882793,6134.3,7297.7,-82.372371,29.66677,Northwest 16th Avenue; Northwest 16th Boulevard; Northwest 34th Street,13,8,90,static
+G045,SW Williston Rd,False,cluster_2166336961_2166336965_84733704,6055.0,208.8,-82.372322,29.602801,Southwest Williston Road,9,6,90,static
+G046,SW 34th St & SW 42nd Ave & SW 42nd Pl,False,cluster_3548321937_84869314,6098.0,1470.2,-82.372032,29.614187,Southwest 34th Street; Southwest 42nd Avenue; Southwest 42nd Place,16,4,90,static
+G047,SW 34th St & SW 47th Ave,False,cluster_3548321929_84825230,6141.2,911.0,-82.371518,29.609146,Southwest 34th Street; Southwest 47th Avenue,15,8,90,static
+G048,SW 34th St & SW Williston Rd,False,cluster_2166337046_2166337047_2166337049_84849617,6188.9,313.6,-82.370952,29.603761,Southwest 34th Street; Southwest Williston Road,16,8,90,static
+G049,Archer Rd & Ballpark Way & SW 23rd St,False,cluster_2168048343_618869051_618869053_618869305,7130.4,3466.4,-82.361615,29.632308,Archer Road; Ballpark Way; Southwest 23rd Street; Southwest Archer Road,15,8,90,static
+G050,SW 2nd Ave & Village Dr,False,GS_84873625,7261.4,5468.4,-82.360505,29.650384,Southwest 2nd Avenue; Village Drive,12,4,90,static
+G051,SW 25th Ter & SW Williston Rd,False,cluster_2166337176_84889180,7350.5,1224.1,-82.35907,29.612099,Southwest 25th Terrace; Southwest Williston Road,15,6,90,static
+G052,Archer Rd & SW 23rd Dr,False,cluster_618869099_618869100,7410.9,3613.8,-82.358736,29.633667,Archer Road; Southwest 23rd Drive,16,8,90,static
+G053,SW 23rd St & SW Williston Rd,False,cluster_2166337257_84889166,7741.5,1383.5,-82.355052,29.613579,Southwest 23rd Street; Southwest Williston Road,14,6,90,static
+G054,Archer Rd & SW 16th Ave,False,joinedS_618869083_618869085_cluster_618869086_618869091_618869093_618869095,7818.2,3778.8,-82.354549,29.635199,Archer Road; Southwest 16th Avenue,20,10,90,static
+G055,NW 22nd St & NW 8th Ave,False,84821557,7938.2,6463.7,-82.353634,29.659436,Northwest 22nd Street; Northwest 8th Avenue,12,4,90,static
+G056,NW 16th Ave & NW 22nd St,False,cluster_6009494772_84832076,8019.1,7271.8,-82.352895,29.666736,Northwest 16th Avenue; Northwest 22nd Street,14,4,90,static
+G057,Shealy Dr & SW 16th Ave,False,cluster_3643263318_84717082,8131.4,3745.3,-82.35131,29.63493,Shealy Drive; Southwest 16th Avenue,14,8,90,static
+G058,Gale Lemerand Dr & Mowry Rd,False,GS_84863993,8216.6,4214.3,-82.350486,29.63917,Gale Lemerand Drive; Mowry Road,14,4,90,static
+G059,Gale Lemerand Dr & Museum Rd,False,84864004,8232.0,4846.9,-82.350404,29.644879,Gale Lemerand Drive; Museum Road,12,6,90,static
+G060,Archer Rd & Gale Lemerand Dr,False,cluster_1382202005_1382202009,8241.5,3949.4,-82.350198,29.636783,Archer Road; Gale Lemerand Drive,15,8,90,static
+G061,Gale Lemerand Dr & Stadium Rd,False,GS_84836655,8301.8,5264.0,-82.349733,29.64865,Gale Lemerand Drive; Stadium Road,14,6,90,static
+G062,NW 18th Ter & NW 8th Ave,False,84821543,8566.0,6455.2,-82.347147,29.659426,Northwest 18th Terrace; Northwest 8th Avenue,10,6,90,static
+G063,Center Dr & McCarty Dr & Museum Rd,False,GS_84909959,8568.0,4838.9,-82.346932,29.644842,Center Drive; McCarty Drive; Museum Road,9,6,90,static
+G064,Archer Rd & Center Dr,False,cluster_1382202013_84909927,8648.6,4103.0,-82.346011,29.638211,Archer Road; Center Drive,8,6,90,static
+G065,Museum Rd & Newell Dr,False,GS_84942165,8898.9,4833.6,-82.343514,29.64483,Museum Road; Newell Drive,11,6,90,static
+G066,Inner Rd & Newell Dr,False,84921148,8902.8,5134.7,-82.343509,29.647547,Inner Road; Newell Drive,6,4,90,static
+G067,Archer Rd & SW 16th St,False,cluster_1382202036_84930874,8910.6,4205.1,-82.343318,29.63916,Archer Road; Southwest 16th Street,8,6,90,static
+G068,NW 16th Ave & NW 16th Ter,False,cluster_6009494757_84850691,8950.4,7257.2,-82.343273,29.666702,Northwest 16th Avenue; Northwest 16th Terrace,13,6,90,static
+G069,SW 16th Ave & SW 16th St,False,cluster_3643263324_84885811,8920.5,3822.8,-82.343169,29.635711,Southwest 16th Avenue; Southwest 16th Street,13,6,90,static
+G070,Archer Rd & Newell Dr,False,cluster_1382202028_84731006,9056.7,4263.0,-82.341816,29.639698,Archer Road; Newell Drive,8,6,90,static
+G071,SW 13th St & SW Williston Rd,False,cluster_1383084481_2166337379_2166337381_84889137,9123.8,1503.2,-82.340793,29.614804,Southwest 13th Street; Southwest Williston Road,16,8,90,static
+G072,Museum Rd & SW 13th St & SW 8th Ave,False,cluster_10121042303_2089578794_2816370049_3881267878_#2more,9294.3,4820.9,-82.339428,29.644756,Museum Road; Southwest 13th Street; Southwest 8th Avenue,14,10,90,static
+G073,SW 13th St & SW 14th Dr,False,cluster_1383084589_84863161,9270.4,2547.8,-82.339403,29.624244,Southwest 13th Street; Southwest 14th Drive,8,4,90,static
+G074,SW 13th St & SW 16th Ave,False,84903443,9290.7,3900.8,-82.339355,29.636455,Southwest 13th Street; Southwest 16th Avenue,18,8,90,static
+G075,Archer Rd & SW 13th St & SW 9th Rd,False,cluster_1382202026_1382202055_1383117473,9297.9,4504.7,-82.339353,29.641904,Archer Road; Southwest 13th Street; Southwest 9th Road,12,8,90,static
+G076,SW 13th St & SW 4th Ave,False,GS_84836673,9308.9,5229.6,-82.339327,29.648445,Southwest 13th Street; Southwest 4th Avenue,9,6,90,static
+G077,SW 13th St & SW 2nd Ave & Union Rd,False,GS_cluster_3980856577_3980856578,9311.4,5429.4,-82.339324,29.650249,Southwest 13th Street; Southwest 2nd Avenue; Union Road,15,8,90,static
+G078,Inner Rd & SW 13th St,False,cluster_1383121031_84903417,9307.9,5104.2,-82.339322,29.647313,Inner Road; Southwest 13th Street,13,6,90,static
+G079,Diamond Rd & SW 13th St & SW 9th Ave,False,GS_84863180,9303.4,4699.8,-82.33932,29.643665,Diamond Road; Southwest 13th Street; Southwest 9th Avenue,15,8,90,static
+G080,NW 13th St & NW 3rd Ave,False,cluster_84910887_9872231266,9325.0,5836.3,-82.339233,29.653921,Northwest 13th Street; Northwest 3rd Avenue,12,6,90,static
+G081,NW 13th St & NW 5th Ave,False,84880651,9329.0,6036.6,-82.339215,29.655729,Northwest 13th Street; Northwest 5th Avenue,15,6,90,static
+G082,NW 13th St & NW 7th Ave,False,84896047,9334.3,6238.0,-82.339185,29.657547,Northwest 13th Street; Northwest 7th Avenue,14,6,90,static
+G083,NW 10th Ave & NW 13th St,False,84924870,9340.4,6643.4,-82.33917,29.661205,Northwest 10th Avenue; Northwest 13th Street,14,8,90,static
+G084,NW 13th St & NW 16th Ave & NW 16th Blvd,False,84923981,9348.6,7248.8,-82.339158,29.666668,Northwest 13th Street; Northwest 16th Avenue; Northwest 16th Boulevard,15,8,90,static
+G085,12th St & West University Ave,False,84845335,9527.8,5628.1,-82.337113,29.652064,Northwest 12th Street; Southwest 12th Street; West University Avenue,9,6,90,static
+G086,NW 10th St & NW 8th Ave,False,84821500,9730.5,6440.6,-82.335116,29.659416,Northwest 10th Street; Northwest 8th Avenue,10,6,90,static
+G087,10th St & West University Ave,False,84845331,9728.8,5625.7,-82.335036,29.652063,Northwest 10th Street; Southwest 10th Street; West University Avenue,11,6,90,static
+G088,8th St & West University Ave,False,84845327,9934.6,5622.7,-82.33291,29.652057,Northwest 8th Street; Southwest 8th Street; West University Avenue,13,6,90,static
+G089,NW 10th Ave & NW 6th St,False,84836839,10140.2,6626.6,-82.330905,29.661137,Northwest 10th Avenue; Northwest 6th Street,12,6,90,static
+G090,NW 6th St & NW 8th Ave,False,84821488,10141.0,6435.6,-82.330875,29.659413,Northwest 6th Street; Northwest 8th Avenue,12,8,90,static
+G091,NW 16th Ave & NW 6th St,False,84836865,10151.3,7234.5,-82.330863,29.666622,Northwest 16th Avenue; Northwest 6th Street,13,6,90,static
+G092,6th St & West University Ave,False,84836812,10135.7,5619.4,-82.330833,29.652048,Northwest 6th Street; Southwest 6th Street; West University Avenue,13,6,90,static
+G093,NW 5th Ave & NW 6th St,False,84836822,10141.1,6018.3,-82.330824,29.655648,Northwest 5th Avenue; Northwest 6th Street,11,6,90,static
+G094,SW 16th Ave & SW 6th St,False,cluster_1419746085_7054552076,10213.2,3874.7,-82.329825,29.636315,Southwest 16th Avenue; Southwest 6th Street,9,6,90,static
+G095,3rd St & West University Ave,False,84826355,10416.4,5611.1,-82.327932,29.652003,Northwest 3rd Street; Southwest 3rd Street; West University Avenue,11,4,90,static
+G096,South Main St & 16th Ave,False,cluster_10126243584_84923123,10433.7,3806.4,-82.327539,29.635721,South Main Street; Southeast 16th Avenue; Southwest 16th Avenue,13,8,90,static
+G097,NW 16th Ave & NW 2nd St,False,84916477,10561.6,7229.4,-82.326624,29.666619,Northwest 16th Avenue; Northwest 2nd Street,11,6,90,static
+G098,2nd St & West University Ave,False,84845313,10546.6,5607.2,-82.326587,29.651981,Northwest 2nd Street; Southwest 2nd Street; West University Avenue,9,4,90,static
+G099,1st St & West University Ave,False,84834491,10618.7,5602.7,-82.325841,29.651947,Northwest 1st Street; Southwest 1st Street; West University Avenue,11,4,90,static
+G100,North Main St & 2nd Ave,False,84851283,10700.5,5755.1,-82.325014,29.653331,North Main Street; Northeast 2nd Avenue; Northwest 2nd Avenue,13,4,90,static
+G101,South Main St & 1st Ave,False,84910060,10697.8,5501.9,-82.325012,29.651047,South Main Street; Southeast 1st Avenue; Southwest 1st Avenue,11,6,90,static
+G102,East University Ave & North Main St & South Main St & West University Ave,False,84845311,10699.1,5601.9,-82.32501,29.651949,East University Avenue; North Main Street; South Main Street; West University Avenue,13,6,90,static
+G103,North Main St & 1st Ave,False,84820923,10700.3,5683.5,-82.325008,29.652685,North Main Street; Northeast 1st Avenue; Northwest 1st Avenue,6,6,90,static
+G104,South Main St & 2nd Ave & Second Ave,False,cluster_3980856442_84942303,10698.0,5416.5,-82.325,29.650276,South Main Street; Southeast 2nd Avenue; Southeast Second Avenue; Southwest 2nd Avenue; Southwest Second Avenue,12,6,90,static
+G105,South Main St & 4th Ave,False,84922436,10696.7,5204.8,-82.324988,29.648365,South Main Street; Southeast 4th Avenue; Southwest 4th Avenue,11,8,90,static
+G106,North Main St & 8th Ave,False,84821460,10711.6,6406.0,-82.324977,29.659205,North Main Street; Northeast 8th Avenue; Northwest 8th Avenue,11,8,90,static
+G107,North Main St & 16th Ave,False,84884672,10768.8,7226.1,-82.324483,29.666611,North Main Street; Northeast 16th Avenue; Northwest 16th Avenue,13,6,90,static
+G108,North Main St & 10th Ave & NE Blvd,False,cluster_4334938519_84884687_84921296,10765.2,6614.3,-82.324448,29.66109,North Main Street; Northeast 10th Avenue; Northeast Boulevard; Northwest 10th Avenue,11,6,90,static
+G109,East University Ave & 1st St,False,84875760,10800.6,5601.6,-82.323962,29.651956,East University Avenue; Northeast 1st Street; Southeast 1st Street,12,6,90,static
+G110,East University Ave & 3rd St,False,84869029,10951.1,5600.3,-82.322408,29.65196,East University Avenue; Northeast 3rd Street; Southeast 3rd Street,13,6,90,static
+G111,SE 16th Ave & SE Williston Rd,False,cluster_2166337604_84831217,10926.9,3120.4,-82.322365,29.629582,Southeast 16th Avenue; Southeast Williston Road,14,8,90,static
+G112,SE 3rd St & SE 4th Ave,False,84914755,10951.1,5203.1,-82.32236,29.648377,Southeast 3rd Street; Southeast 4th Avenue,11,8,90,static
+G113,East University Ave & 7th St,False,84859344,11406.0,5592.6,-82.317707,29.651938,East University Avenue; Northeast 7th Street; Southeast 7th Street,13,6,90,static
+G114,4th St & SE Williston Rd,False,cluster_2166337666_84826159,11467.6,3776.2,-82.316858,29.635556,4th Street; Southeast 4th Street; Southeast Williston Road,14,4,90,static
+G115,NE 16th Ave & NE 9th St,False,84922788,11708.4,7208.2,-82.314773,29.666546,Northeast 16th Avenue; Northeast 9th Street,11,6,90,static
+G116,East University Ave & 9th St,False,84863064,11693.1,5589.8,-82.314741,29.651942,East University Avenue; Northeast 9th Street; Southeast 9th Street,13,6,90,static
+G117,SE 11th St & SE 7th Ave,False,cluster_5191454514_5191454515,11997.3,4903.4,-82.311519,29.64578,Southeast 11th Street; Southeast 7th Avenue,14,4,90,static
+G118,SE 11th St & SE 4th Ave,False,cluster_2166337799_84904840,12000.5,5175.4,-82.311517,29.648234,Southeast 11th Street; Southeast 4th Avenue,13,6,90,static
+G119,SE 11th St & SE 2nd Ave,False,cluster_2166337816_4164196617_84904836,12004.9,5380.2,-82.311497,29.650082,Southeast 11th Street; Southeast 2nd Avenue,14,8,90,static
+G120,East University Ave & SE 11th St & Waldo Rd,False,joinedS_2133282828_2166337850_2166337851_84875349,12021.2,5584.4,-82.311351,29.651926,East University Avenue; Southeast 11th Street; Waldo Road,28,4,90,static
+G121,NE 8th Ave & Waldo Rd,False,cluster_5971432215_5971432219_84829225,12476.8,6383.4,-82.306738,29.659182,Northeast 8th Avenue; Waldo Road,14,7,90,static
+G122,NE 12th Ave & Waldo Rd,False,cluster_1329913169_1329913192_2166438447_2166438451_#2more,12777.1,6872.3,-82.303693,29.663624,Northeast 12th Avenue; Waldo Road,9,6,90,static
+G123,NE 16th Ave & Waldo Rd,False,cluster_2166438458_7112272018_84875364,12968.6,7188.9,-82.301752,29.6665,Northeast 16th Avenue; Waldo Road,8,6,90,static

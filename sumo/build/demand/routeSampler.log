@@ -1,0 +1,2 @@
+Wrote 89001 routes (32930 distinct) achieving total count 249129 (99.98%) at 243 locations. GEH<5 for 100.00%
+Warning: underflow locations: count 1, min 41.00 (('10231678',)), max 41.00 (('10231678',)), mean 41.00, Q1 41.00, median 41.00, Q3 41.00 (total 41)

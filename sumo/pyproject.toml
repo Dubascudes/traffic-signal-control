@@ -1,0 +1,22 @@
+[project]
+name = "gnvsim"
+version = "0.1.0"
+description = "SUMO testbed of W University Ave (Gainesville, FL) for POMDP/LTL signal control"
+requires-python = ">=3.11"
+dependencies = [
+  "eclipse-sumo==1.28.0", "sumolib==1.28.0", "traci==1.28.0", "libsumo==1.28.0",
+  "gymnasium>=1.0", "numpy", "pandas", "pyarrow>=23,<24", "matplotlib", "pyyaml",
+  "requests", "pyshp", "shapely", "pyproj", "pytest",
+  "scipy>=1.11", "rtree>=1.2",
+  "ipykernel", "nbclient", "nbformat",   # to run ../project_walkthrough.ipynb
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-09 14:04:05.571387 by Eclipse SUMO tlsCycleAdaptation.py v1.28.0
+<configuration>
+    <net-file value="/home/will.english/Desktop/FMAI/FMAI_Traffic/build/plant/plant.net.xml"/>
+    <output-file value="/home/will.english/Desktop/FMAI/FMAI_Traffic/build/plant/webster.add.xml"/>
+    <route-files value="/home/will.english/Desktop/FMAI/FMAI_Traffic/build/plant/plant.rou.xml"/>
+    <begin value="900.0"/>
+    <min-green value="7"/>
+    <min-cycle value="40"/>
+    <program value="webster"/>
+    <sorted value="True"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <tlLogic id="84845331" type="static" programID="webster" offset="0">
+        <phase duration="15" state="rrGGGrrrGGg"/>
+        <phase duration="4" state="rryyyrrrGGg"/>
+        <phase duration="7" state="rrrrrrrrGGG"/>
+        <phase duration="4" state="rrrrrrrryyy"/>
+        <phase duration="7" state="GgrrrGGgrrr"/>
+        <phase duration="4" state="yyrrryyyrrr"/>
+    </tlLogic>
+    <tlLogic id="84845335" type="static" programID="webster" offset="0">
+        <phase duration="15" state="rrrGGgGGG"/>
+        <phase duration="4" state="rrrGGgyyy"/>
+        <phase duration="7" state="rrrGGGrrr"/>
+        <phase duration="4" state="rrryyyrrr"/>
+        <phase duration="7" state="GGGrrrrrr"/>
+        <phase duration="4" state="yyyrrrrrr"/>
+    </tlLogic>
+    <tlLogic id="84880651" type="static" programID="webster" offset="0">
+        <phase duration="19" state="GGGgrrrGGGggrrr"/>
+        <phase duration="4" state="yyygrrryyyggrrr"/>
+        <phase duration="7" state="rrrGrrrrrrGGrrr"/>
+        <phase duration="4" state="rrryrrrrrryyrrr"/>
+        <phase duration="7" state="rrrrGGgrrrrrGGg"/>
+        <phase duration="4" state="rrrryyyrrrrryyy"/>
+    </tlLogic>
+    <tlLogic id="GS_84836655" type="static" programID="webster" offset="0">
+        <phase duration="51" state="GGgrrrrGGgrrrr"/>
+        <phase duration="4" state="yygrrrryygrrrr"/>
+        <phase duration="7" state="rrGrrrrrrGrrrr"/>
+        <phase duration="4" state="rryrrrrrryrrrr"/>
+        <phase duration="7" state="rrrGGGgrrrGGGg"/>
+        <phase duration="4" state="rrryyyyrrryyyy"/>
+    </tlLogic>
+    <tlLogic id="GS_84836673" type="static" programID="webster" offset="0">
+        <phase duration="39" state="GGgrrGGGg"/>
+        <phase duration="4" state="yygrryyyg"/>
+        <phase duration="20" state="rrGrrrrrG"/>
+        <phase duration="4" state="rryrrrrry"/>
+        <phase duration="32" state="rrrGGGrrr"/>
+        <phase duration="4" state="rrryyGrrr"/>
+    </tlLogic>
+    <tlLogic id="GS_cluster_3980856577_3980856578" type="static" programID="webster" offset="0">
+        <phase duration="39" state="GGGgrrrrGGGgrrr"/>
+        <phase duration="4" state="yyygrrrryyygrrr"/>
+        <phase duration="7" state="rrrGrrrrrrrGrrr"/>
+        <phase duration="4" state="rrryrrrrrrryrrr"/>
+        <phase duration="7" state="rrrrGGGrrrrrGGg"/>
+        <phase duration="4" state="rrrryyyrrrrryyg"/>
+        <phase duration="7" state="rrrrrrrGrrrrrrG"/>
+        <phase duration="4" state="rrrrrrryrrrrrry"/>
+    </tlLogic>
+    <tlLogic id="GS_cluster_7038320550_84845347" type="static" programID="webster" offset="0">
+        <phase duration="22" state="GGgrrrGGr"/>
+        <phase duration="4" state="yygrrryyr"/>
+        <phase duration="7" state="rrGrrrrrG"/>
+        <phase duration="4" state="rryrrrrry"/>
+        <phase duration="7" state="rrrGGGrrr"/>
+        <phase duration="4" state="rrryyyrrr"/>
+    </tlLogic>
+    <tlLogic id="GS_cluster_7038320554_84845349" type="static" programID="webster" offset="0">
+        <phase duration="23" state="GGrrGGrr"/>
+        <phase duration="4" state="yyrryyrr"/>
+        <phase duration="7" state="rrGGrrrr"/>
+        <phase duration="4" state="rryyrrrr"/>
+        <phase duration="7" state="rrrrrrGG"/>
+        <phase duration="4" state="rrrrrryy"/>
+    </tlLogic>
+    <tlLogic id="cluster_1392855493_7038320539_84845337" type="static" programID="webster" offset="0">
+        <phase duration="20" state="rrrrGGGgrrrrGGGg"/>
+        <phase duration="4" state="rrrryyygrrrryyyg"/>
+        <phase duration="7" state="rrrrrrrGrrrrrrrG"/>
+        <phase duration="4" state="rrrrrrryrrrrrrry"/>
+        <phase duration="35" state="GGGgrrrrGGGgrrrr"/>
+        <phase duration="4" state="yyygrrrryyygrrrr"/>
+        <phase duration="45" state="rrrGrrrrrrrGrrrr"/>
+        <phase duration="4" state="rrryrrrrrrryrrrr"/>
+    </tlLogic>
+    <tlLogic id="cluster_3812881643_3812937875_4072033548_7046867564_#5more" type="static" programID="webster" offset="0">
+        <phase duration="33" state="rrrGGgrrrGGg"/>
+        <phase duration="4" state="rrryygrrryyg"/>
+        <phase duration="22" state="rrrrrGrrrrrG"/>
+        <phase duration="4" state="rrrrryrrrrry"/>
+        <phase duration="21" state="GGgrrrGGgrrr"/>
+        <phase duration="4" state="yyyrrryyyrrr"/>
+    </tlLogic>
+    <tlLogic id="cluster_3812937896_7984678163_84823029_84845352" type="static" programID="webster" offset="0">
+        <phase duration="24" state="rrrGGGgrrrrGGG"/>
+        <phase duration="4" state="rrryGGgrrrryyy"/>
+        <phase duration="13" state="rrrrGGGrrrrrrr"/>
+        <phase duration="4" state="rrrryyyrrrrrrr"/>
+        <phase duration="71" state="GGggrrrGGggrrr"/>
+        <phase duration="4" state="yyyyrrryyyyrrr"/>
+        <phase duration="1" state="rrrrrrrrrrrrrr"/>
+    </tlLogic>
+    <tlLogic id="cluster_4072033557_7046867569_84832024_8880591647" type="static" programID="webster" offset="0">
+        <phase duration="42" state="rrGGGGg"/>
+        <phase duration="4" state="rryyyyy"/>
+        <phase duration="1" state="rrrrrrr"/>
+        <phase duration="46" state="GGGrrrr"/>
+        <phase duration="4" state="yyGrrrr"/>
+    </tlLogic>
+    <tlLogic id="cluster_7038320538_84845341" type="static" programID="webster" offset="0">
+        <phase duration="28" state="GGGGGg"/>
+        <phase duration="4" state="yyyGGg"/>
+        <phase duration="7" state="rrrGGG"/>
+        <phase duration="4" state="rrrGGy"/>
+    </tlLogic>
+    <tlLogic id="cluster_84910887_9872231266" type="static" programID="webster" offset="0">
+        <phase duration="16" state="GGgrrrGGgrrr"/>
+        <phase duration="4" state="yygrrryygrrr"/>
+        <phase duration="7" state="rrGrrrrrGrrr"/>
+        <phase duration="4" state="rryrrrrryrrr"/>
+        <phase duration="8" state="rrrGGgrrrGGg"/>
+        <phase duration="4" state="rrryyyrrryyy"/>
+    </tlLogic>
+</additional>

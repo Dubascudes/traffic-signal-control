@@ -1,0 +1,15 @@
+alias,name,on_corridor,tls_id,x,y,lon,lat,streets,n_links,n_phases,cycle_s,type
+U2,University Ave @ NW 22nd St,True,cluster_4072033557_7046867569_84832024_8880591647,7911.1,5648.6,-82.353815,29.652079,Northwest 22nd Street; West University Avenue,7,5,90,static
+U3,University Ave @ NW 21st Ter / SW 2nd Ave,True,cluster_3812881643_3812937875_4072033548_7046867564_#5more,8068.7,5639.6,-82.352186,29.652014,Northwest 21st Terrace; Southwest 2nd Avenue; West University Avenue,12,6,90,static
+U4,University Ave @ Gale Lemerand Dr / NW 20th Ter,True,cluster_3812937896_7984678163_84823029_84845352,8297.2,5646.3,-82.349826,29.652099,Gale Lemerand Drive; Northwest 20th Terrace; West University Avenue,14,7,90,static
+U5,University Ave @ Fletcher Dr / NW 18th St,True,GS_cluster_7038320554_84845349,8639.7,5640.2,-82.346288,29.65208,Fletcher Drive; Northwest 18th Street; West University Avenue,8,6,90,static
+U6,University Ave @ Buckman Dr / NW 17th St,True,GS_cluster_7038320550_84845347,8788.1,5637.7,-82.344755,29.652073,Buckman Drive; Northwest 17th Street; West University Avenue,9,6,90,static
+U7,University Ave @ NW 15th St,True,cluster_7038320538_84845341,9074.3,5634.5,-82.341798,29.652074,Northwest 15th Street; West University Avenue,6,4,90,static
+U8,University Ave @ 13th St,True,cluster_1392855493_7038320539_84845337,9311.9,5630.4,-82.339343,29.652061,Northwest 13th Street; Southwest 13th Street; West University Avenue,16,8,90,static
+G061,Gale Lemerand Dr & Stadium Rd,False,GS_84836655,8301.8,5264.0,-82.349733,29.64865,Gale Lemerand Drive; Stadium Road,14,6,90,static
+G076,SW 13th St & SW 4th Ave,False,GS_84836673,9308.9,5229.6,-82.339327,29.648445,Southwest 13th Street; Southwest 4th Avenue,9,6,90,static
+G077,SW 13th St & SW 2nd Ave & Union Rd,False,GS_cluster_3980856577_3980856578,9311.4,5429.4,-82.339324,29.650249,Southwest 13th Street; Southwest 2nd Avenue; Union Road,15,8,90,static
+G080,NW 13th St & NW 3rd Ave,False,cluster_84910887_9872231266,9325.0,5836.3,-82.339233,29.653921,Northwest 13th Street; Northwest 3rd Avenue,12,6,90,static
+G081,NW 13th St & NW 5th Ave,False,84880651,9329.0,6036.6,-82.339215,29.655729,Northwest 13th Street; Northwest 5th Avenue,15,6,90,static
+G085,12th St & West University Ave,False,84845335,9527.8,5628.1,-82.337113,29.652064,Northwest 12th Street; Southwest 12th Street; West University Avenue,9,6,90,static
+G087,10th St & West University Ave,False,84845331,9728.8,5625.7,-82.335036,29.652063,Northwest 10th Street; Southwest 10th Street; West University Avenue,11,6,90,static
