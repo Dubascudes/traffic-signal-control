@@ -455,6 +455,76 @@ Numbers are from the saved run above (400 episodes per policy, same seeds for al
 - **The bounded-response specification holds in every episode of every policy,** because all of them run behind the same shield.
 """)
 
+md(r"""
+### 4.3 When does the belief pay off? Moving the detector back
+
+*`sensor_sweep.py`; this section loads its saved results (`sensor_sweep.json`) and does not rerun it (about 30 minutes).*
+
+The actuated rule ties the DP above because the stop-line sensor tells it the most valuable fact directly: the moment a green has run empty. To test that explanation, the sensor is weakened. Each lane now reads
+
+$$Y = \mathbf 1\{X \ge m\},$$
+
+an *advance detector* $m$ cars back from the stop line. $m = 1$ is the sensor used so far. For $m > 1$ a reading of 0 means "fewer than $m$ cars", not "empty".
+
+What changes for each ingredient:
+
+- **Filter:** the conditioning step keeps the mass at or above $m$ (reading 1) or below $m$ (reading 0) and renormalises.
+- **Belief nodes:** two families, one per reading, each sorted by expected queue; successor beliefs are split within their family so the mean is kept, as in Section 3.2. 20 nodes per lane.
+- **Actuated baseline:** a gap timer, as on real actuated signals. The green is extended while detections keep coming and ends when none has come for more than `gap` steps, provided the other phase has had a detection since it last had green. `gap` and a minimum green are tuned per case.
+- **Specification:** every policy is held to "no phase stays red for more than $D = 8$ steps", whether or not its detector is on. The presence-triggered requirement of Section 3.3 would not protect cars that an advance detector cannot see. Because of this and the 20 nodes, the $m = 1$ row differs slightly from the tables above.
+
+Everything else is as in Section 4: switching loss, 60 steps, 400 episodes per policy on the same seeds.
+""")
+
+code(r"""
+import json
+sweep = pd.DataFrame(json.loads(Path("sensor_sweep.json").read_text()))
+rows = []
+for _, r in sweep.sort_values(["setting", "m"], ascending=[False, True]).iterrows():
+    rows.append({"traffic": r.setting, "m": r.m,
+                 "fixed-time": r.fixed["queue"], "actuated": r.actuated["queue"],
+                 "longest exp. queue": r.longest["queue"], "belief DP": r.dp["queue"],
+                 "DP predicted": r.dp_predicted,
+                 "actuated - DP": f'{r.actuated["vs_dp"]:+.1f} ± {r.actuated["vs_dp_se"]:.1f}',
+                 "fixed - DP": f'{r.fixed["vs_dp"]:+.1f} ± {r.fixed["vs_dp_se"]:.1f}',
+                 "gap, min green": tuple(r.gap_min_green)})
+pd.DataFrame(rows).round(1).set_index(["traffic", "m"])
+""")
+
+code(r"""
+COLORS = {"fixed": "#7f7f7f", "actuated": "#1f77b4", "longest": "#2ca02c", "dp": "#d62728"}
+names = {"fixed": "fixed-time", "actuated": "actuated (gap timer)", "longest": "longest exp. queue", "dp": "belief DP"}
+fig, axes = plt.subplots(2, 2, figsize=(10, 6.2), sharex=True, layout="constrained")
+for j, setting in enumerate(("light", "heavy")):
+    rs = sweep[sweep.setting == setting].sort_values("m")
+    for k, label in names.items():
+        axes[0, j].errorbar(rs.m, [d["queue"] for d in rs[k]], yerr=[d["se"] for d in rs[k]],
+                            color=COLORS[k], marker="o", ms=3, lw=2.2 if k == "dp" else 1.3, label=label)
+    axes[0, j].set(title=f"{setting} traffic", ylabel="sum of queues over 60 steps")
+    axes[0, j].set_ylim(0, None)
+    for k, label in (("actuated", "actuated - DP"), ("fixed", "fixed-time - DP")):
+        axes[1, j].errorbar(rs.m, [d["vs_dp"] for d in rs[k]], yerr=[2 * d["vs_dp_se"] for d in rs[k]],
+                            color=COLORS[k], marker="o", ms=3, lw=1.5, label=label)
+    axes[1, j].axhline(0, color="k", lw=0.6)
+    axes[1, j].set(xlabel="detector threshold m (cars back from the stop line)",
+                   ylabel="extra queue-steps vs belief DP")
+axes[0, 0].legend(frameon=False, fontsize=8); axes[1, 0].legend(frameon=False, fontsize=8)
+plt.show()
+""")
+
+md(r"""
+Top: cost of each policy. Bottom: paired difference to the DP on the same seeds (bars are two standard errors).
+
+- **The DP's lead over actuated grows as the detector moves back:** from about 2% at the stop line to 23% in light traffic and 8% in heavy traffic at $m = 6$.
+- **Its lead over fixed-time shrinks at the same time.** With the detector far back the sensor says little, and the DP falls back towards a clock-based schedule; at $m = 6$ in light traffic it is level with fixed-time (+2.6 ± 1.5). It is never worse than fixed-time.
+- **The two gaps cross** near $m = 3$ in light traffic and between $m = 4$ and $5$ in heavy traffic. Around $m = 3$ to $4$ the DP beats both baselines clearly (in light traffic by about 10% over actuated and 5–10% over fixed-time).
+- **Actuated falls below fixed-time** from $m = 3$ (light) and $m = 5$ (heavy): acting on a detector that far back is worse than ignoring it.
+- **The greedy belief rule is the worst policy at every $m$,** so the result comes from planning on the belief, not from the filter alone.
+- **The abstraction stays accurate:** the predicted cost is within 2.5% of the simulated cost at every point.
+
+Checks and limits. Retuning the actuated rule on a wider grid (gap 0–8, minimum green 0–6) improved it in two of twelve cases, by about 2 queue-steps, so the gap is not a tuning artefact; a rule with a maximum green might still do better at large $m$. The sweep is on the model only, for one intersection; it was not run in SUMO. The heavy-traffic gap at $m = 1$ (17) is larger than at $m = 2$ (6), which was not investigated.
+""")
+
 # ------------------------------------------------------------------ Part 5
 md(r"""
 ## 5. Back to SUMO: fitting the model and deploying the controller
@@ -589,7 +659,7 @@ What the deployment shows:
 md(r"""
 ## 6. Limitations
 
-- **The planner does not beat a presence-only actuated rule by a clear margin:** 1–3% on the model and within seed noise in SUMO. What clearly pays is feedback (actuated or belief-based) over fixed-time, and holding a phase over greedy switching.
+- **With a stop-line presence sensor the planner does not beat an actuated rule by a clear margin:** 1–3% on the model and within seed noise in SUMO. What clearly pays there is feedback (actuated or belief-based) over fixed-time, and holding a phase over greedy switching. The planner does pull ahead when the detector is set back from the stop line (Section 4.3), but that was shown on the model only.
 - **The probability guarantee is a statement about the abstract model.** It is a conservative union bound there, and on the SUMO plant the fitted model underestimates long queues, so the bound does not carry over. The bounded-wait specification does carry over, because it is enforced on actions.
 - **Model mismatch.** Queues are counted in fitted service units; the residual can move a queue by at most one unit per step; arrivals were made signal-dependent to fit; blocking from the next signal downstream is not modelled; parameters were fitted under random phase holds, not under the deployed policy.
 - **No coordination.** Each intersection plans alone. Arrivals from upstream are an average residual, so there are no green waves.
