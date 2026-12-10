@@ -179,9 +179,9 @@ if __name__ == "__main__":
         east_west = (t // 10 + phase_offset) % 2
         return np.stack((1 - east_west, 1 - east_west, east_west, east_west), axis=-1)
 
-    # from network_visualization import write_network_visualization
-    # replay = write_network_visualization(net, b, staggered_policy, steps=200)
-    # print(f"Network belief replay saved to {replay}")
+    from network_visualization import write_network_visualization
+    replay = write_network_visualization(net, b, staggered_policy, steps=200)
+    print(f"Network belief replay saved to {replay}")
 
     steps = 500
     observation = net.sense()
