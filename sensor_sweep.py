@@ -70,7 +70,7 @@ def plot(rows):
             ax.errorbar([r["m"] for r in rs], [r[k]["queue"] for r in rs],
                         yerr=[r[k]["se"] for r in rs], color=colors[k], marker="o", ms=3,
                         lw=1.8 if k == "dp" else 1.1, label=labels[k])
-        ax.set(xlabel="detector threshold m (cars back from the stop line)",
+        ax.set(xlabel="detector threshold m (cars)",
                ylabel="sum of queues over 60 steps", title=f"{setting} traffic")
         ax.set_ylim(0, 1.5 * max(r["fixed"]["queue"] for r in rs))
     axes[0].legend(frameon=False, fontsize=8)
